@@ -1,6 +1,7 @@
 {
   "imports": {
     "@corespeed/zypher": "jsr:@corespeed/zypher@^0.5.1",
+    "rxjs": "npm:rxjs@^7.8.2",
     "rxjs-for-await": "npm:rxjs-for-await@^1.0.0"
   }
 }

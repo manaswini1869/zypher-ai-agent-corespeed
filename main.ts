@@ -4,7 +4,6 @@ import {
   createZypherContext,
   ZypherAgent,
 } from "@corespeed/zypher";
-import { eachValueFrom } from "rxjs-for-await";
 
 // Helper function to safely get environment variables
 function getRequiredEnv(name: string): string {
@@ -17,14 +16,16 @@ function getRequiredEnv(name: string): string {
 
 // Initialize the agent execution context
 const zypherContext = await createZypherContext(Deno.cwd());
-// Create the agent with your preferred LLM provider
+
+// Create the agent with Anthropic provider
 const agent = new ZypherAgent(
   zypherContext,
   new AnthropicModelProvider({
     apiKey: getRequiredEnv("ANTHROPIC_API_KEY"),
-  }),
+  })
 );
-// Register and connect to an MCP server to give the agent web crawling capabilities
+
+// Register Firecrawl MCP Server
 await agent.mcp.registerServer({
   id: "firecrawl",
   type: "command",
@@ -37,13 +38,15 @@ await agent.mcp.registerServer({
   },
 });
 
-// Run a task - the agent will use web crawling to find current AI news
+// Run task to find current AI news
 const event$ = agent.runTask(
   `Find latest AI news`,
-  "claude-sonnet-4-20250514",
+  "claude-3-haiku-20240307"
 );
 
-// Stream the results in real-time
-for await (const event of eachValueFrom(event$)) {
-  console.log(event);
-}
+// Subscribe to stream (works in Deno)
+event$.subscribe({
+  next: (event) => console.log(event),
+  error: (err) => console.error("Error:", err),
+  complete: () => console.log("Task complete!")
+});

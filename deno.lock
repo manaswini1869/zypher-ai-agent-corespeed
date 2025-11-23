@@ -15,6 +15,7 @@
     "npm:@modelcontextprotocol/sdk@^1.18.1": "1.22.0_ajv@8.17.1_express@5.1.0_zod@3.25.76",
     "npm:chalk@^5.6.2": "5.6.2",
     "npm:diff@8.0.2": "8.0.2",
+    "npm:openai@*": "5.12.0_zod@3.25.76",
     "npm:openai@5.12.0": "5.12.0_zod@3.25.76",
     "npm:rxjs-for-await@1": "1.0.0_rxjs@7.8.2",
     "npm:rxjs@^7.8.2": "7.8.2",
@@ -40,7 +41,7 @@
         "npm:@modelcontextprotocol/sdk",
         "npm:chalk",
         "npm:diff",
-        "npm:openai",
+        "npm:openai@5.12.0",
         "npm:rxjs",
         "npm:rxjs-for-await",
         "npm:xstate",
@@ -1637,7 +1638,8 @@
   "workspace": {
     "dependencies": [
       "jsr:@corespeed/zypher@~0.5.1",
-      "npm:rxjs-for-await@1"
+      "npm:rxjs-for-await@1",
+      "npm:rxjs@^7.8.2"
     ]
   }
 }
